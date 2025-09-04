@@ -1,0 +1,20 @@
+
+class abc;
+  rand int a[];
+  constraint c1{a.size()==3;}
+  constraint c2{ foreach(a[i]) {
+    a[i] inside{[5:15]};
+    a[i]%2!=0;}}
+  constraint c3{foreach(a[i]) if(i>0)
+    a[i]!=a[i-1]+2;}
+endclass
+
+module tb;
+  abc n=new();
+  initial begin
+    repeat(3) begin
+    n.randomize();
+      $display("%p", n.a);
+    end
+  end
+endmodule
